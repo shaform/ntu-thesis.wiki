@@ -24,7 +24,10 @@
 
 確認
 ----------
-首先請您編輯 `thesis.tex`，您應該會看到 `\setmainfont{Times New Roman}` 和 `\setCJKmainfont{標楷體}` 這兩行，請您將 `Tiems New Roman` 和 `標楷體` 換成您想使用的字型。您可以用 `fc-list` 這個指令來確認您想使用的字型是否有正確安裝在您的系統上。如果確認無誤，請可以試著編譯 `thesis.tex` 這個檔案。如果您是 UNIX 的使用者，您可以直接打 `make`； 若您使用 TeX 整合編輯器，請確定您使用 XeLaTeX 來編譯 `thesis.tex`。一切順利的話，應該可以產生 `thesis.pdf`。您可以看看您的論文大概會長什麼樣子。
+首先請您編輯 `thesis.tex`，您應該會看到 
+    \setmainfont{Times New Roman}
+    \setCJKmainfont{標楷體}
+這兩行，請您將 `Tiems New Roman` 和 `標楷體` 換成您想使用的字型。您可以用 `fc-list` 這個指令來確認您想使用的字型是否有正確安裝在您的系統上。如果確認無誤，請可以試著編譯 `thesis.tex` 這個檔案。如果您是 UNIX 的使用者，您可以直接打 `make`； 若您使用 TeX 整合編輯器，請確定您使用 XeLaTeX 來編譯 `thesis.tex`。一切順利的話，應該可以產生 `thesis.pdf`。您可以看看您的論文大概會長什麼樣子。
 
 撰寫您的論文
 ----------
