@@ -1,3 +1,6 @@
+臺灣大學碩博士論文 XeLaTeX 模版
+----------
+
 這個模版的前身是 LaTeX+CJK 的模版，如果您還是想用 LaTeX+CJK，請參考[這篇文章](http://www.csie.ntu.edu.tw/~tzhuan/www/resources/ntu/)。
 
 必要軟體及工具
