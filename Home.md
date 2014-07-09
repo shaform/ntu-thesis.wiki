@@ -56,7 +56,7 @@
 
 ## PDF 保護
 
-使用 [PDFtk](http://www.pdflabs.com/tools/pdftk-the-pdf-toolkit/)，你可以用下列指令加上臺大規定的 PDF 相關保護設定：
+使用 [PDFtk](http://www.pdflabs.com/tools/pdftk-the-pdf-toolkit/)，您可以用下列指令加上臺大規定的 PDF 相關保護設定：
 
     pdftk <input.pdf> output <output.pdf> owner_pw <password> allow printing allow ScreenReaders
 
