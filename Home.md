@@ -54,11 +54,13 @@
   * `proposal`：如果您要撰寫博士論文計畫提案書，請使用本參數。如 `\documentclass[proposal]{ntuthesis}`。另外別忘記將 `thesis.tex` 裡的 `\makecertification` 註解掉。
   * `singlespacing` 和 `onehalfspacing`：本論文格式預設使用 double space，若您想用 single space 或 one-half space，請加上 `singlespacing` 或 `onehalfspacing` 參數。
 
-## PDF 保護 
+## PDF 保護
 
 使用 [PDFtk](http://www.pdflabs.com/tools/pdftk-the-pdf-toolkit/)，你可以用下列指令加上臺大規定的 PDF 相關保護設定：
 
     pdftk <input.pdf> output <output.pdf> owner_pw <password> allow printing allow ScreenReaders
+
+(感謝 [snowfoxy](https://github.com/snowfoxy) 分享)
 
 --
 [Tz-Huan Huang](http://www.csie.ntu.edu.tw/~tzhuan)
