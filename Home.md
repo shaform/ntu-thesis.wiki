@@ -1,7 +1,6 @@
 臺灣大學碩博士論文 XeLaTeX 模版
 ===========================
 
-
 前言
 ----------
 
@@ -11,6 +10,14 @@
 [qcl-master-thesis](https://github.com/qcl/qcl-master-thesis) 所做的修改。
 其中，他也參考了 [台大碩博士論文LaTeX範本](https://code.google.com/p/ntu-thesis-latex-template/)。
 最後則由 [shaform](https://github.com/shaform) 在撰寫論文期間又做了些許更動。
+
+* [下載](#下載)
+* [環境設定](#環境設定)
+* [檔案介紹](#檔案介紹)
+* [撰寫您的論文](#撰寫您的論文)
+* [樣版說明](#樣版說明)
+* [產生論文 PDF 檔案](#產生論文-pdf-檔案)
+* [送印](#送印)
 
 
 下載
@@ -106,7 +113,7 @@
 
     \author{English Name}{中文姓名}
 
-待 `ntuvars.tex` 編輯完畢，請您再試著編譯 `thesis.tex`。如果能順利產生 `thesis.pdf`，您已經可以開始撰寫您的論文了。
+待 `ntuvars.tex` 編輯完畢，請您再試著編譯 `thesis.tex`，例如執行 `make` 指令。如果能順利產生 `thesis.pdf`，您已經可以開始撰寫您的論文了。
 
 如果需要對版面做微調，可參考下個小節。祝您順利畢業！
 
@@ -182,3 +189,12 @@
       	# 移除暫存檔
       	$(RM) watermark.tex $(TMPTHESIS).pdf
       ```
+
+送印
+------
+
+實際送印前應參考[學位論文繳交及離校手續注意事項](http://www.lib.ntu.edu.tw/node/103)以及該年度系上的相關規定。例如資訊系碩士班可在[學生事務](https://www.csie.ntu.edu.tw/stu/recruit.php?class=102&lang=zh-tw)網頁找到說明。
+
+送印的話在學校四周都有影印店，如果有些頁數需要印彩色只要跟老闆事先說好即可。若你為了省錢而打算自行列印（例如利用計中餘額），則可利用 PDFtk 事先將彩色頁面和黑白頁面分開，以方便列印。最後再送給影印店裝訂即可。
+
+口試本如果很薄，也有同學直接用訂書機裝訂，沒有加書封。不過建議還是詢問實驗室同學再做決定。
