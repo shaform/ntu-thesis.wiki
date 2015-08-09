@@ -54,7 +54,7 @@
     sudo mkdir -p /usr/share/fonts/truetype/win/
 
     # 從 Windows 複製字體
-    # 請將 Windows 字型資料夾的 kaiu.ttf 及 times 開頭的檔案放置在 [WINDOWS] 資料夾
+    # 請將 Windows 字型資料夾的 kaiu.ttf 及 times 開頭的檔案放置在 [WINDOWS]/Windows/Fonts/ 資料夾
     # 或者是直接掛載 Windows 字型資料夾所在的磁區
     sudo cp [WINDOWS]/Windows/Fonts/kaiu.ttf /usr/share/fonts/truetype/win/
     sudo cp [WINDOWS]/Windows/Fonts/times*.ttf /usr/share/fonts/truetype/win/
