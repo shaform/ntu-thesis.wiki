@@ -41,7 +41,7 @@
     sudo apt-get install pdftk
     ```
 
-3. 安裝 curl (用來下載圖書館提供的浮水印）
+3. 安裝 curl （用來下載圖書館提供的浮水印）
 
     ```bash
     sudo apt-get install curl
