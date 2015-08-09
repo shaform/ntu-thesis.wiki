@@ -64,9 +64,28 @@
 
     # 4.4. 檢查是否成功，應該要看到標楷體和 Times New Roman
     fc-list | grep "times\|kaiu"
-```
+    ```
 
-如果你沒有管理員權限，也可以把 `/usr/share/fonts/truetype/win/` 改成 `~/.fonts/win/`。
+    如果你沒有管理員權限，例如使用資訊系工作站時，可以把 `/usr/share/fonts/truetype/win/` 改成 `~/.fonts/truetype/win/`。然後改成執行：
+
+    ```bash
+    # 4.1. 建立資料夾
+    mkdir -p ~/.fonts/truetype/win/
+
+    # 4.2. 從 Windows 複製字體
+    # 請將 Windows 字型資料夾的 kaiu.ttf 及 times 開頭的檔案用任何方法複製到 ~/.fonts/truetype/win/
+    # 例如你也可以用 FTP 裡的 SFTP 連到工作站把檔案上傳
+    cp [WINDOWS]/Windows/Fonts/kaiu.ttf ~/.fonts/truetype/win/
+    cp [WINDOWS]/Windows/Fonts/times*.ttf ~/.fonts/truetype/win/
+
+    # 4.3. 更新字體
+    fc-cache -fv ~/.fonts
+
+    # 4.4. 檢查是否成功，應該要看到標楷體和 Times New Roman
+    fc-list | grep "times\|kaiu"
+    ```
+
+工作站上已經有 XeLaTex、PDFtk、curl，不須另外安裝。
 
 ### Mac OS
 
