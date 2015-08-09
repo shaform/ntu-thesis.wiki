@@ -1,34 +1,102 @@
-# 臺灣大學碩博士論文 XeLaTeX 模版
+臺灣大學碩博士論文 XeLaTeX 模版
+===========================
 
-這個模版的前身是 LaTeX+CJK 的模版，如果您還是想用 LaTeX+CJK，請參考[這篇文章](http://www.csie.ntu.edu.tw/~tzhuan/www/resources/ntu/)。
 
-## 必要軟體及工具
+前言
+----------
 
-  * LaTeX 套件：請安裝包含 XeLaTeX 的套件，如 texlive、MikTeX 等。
-  * 編輯器：由於我的樣版用 UTF-8 編碼，請使用支援 UTF-8 編碼的文字編輯器。
-  * 中英文字型：臺灣大學規定要使用 Times New Roman 及楷書字體，請您自行準備。
-  * 本模版：請點選右上方的 Tags，從裡面下載最新的版本。
+這個模版的前身是 [tzhuan](http://github.com/tzhuan) 的
+[臺灣大學碩博士論文 XeLaTeX 模板](https://github.com/tzhuan/ntu-thesis)。
+同時也整合了一些 [qcl](https://github.com/qcl) 針對
+[qcl-master-thesis](https://github.com/qcl/qcl-master-thesis) 所做的修改。
+其中，他也參考了 [台大碩博士論文LaTeX範本](https://code.google.com/p/ntu-thesis-latex-template/)。
+最後則由 [shaform](https://github.com/shaform) 在撰寫論文期間又做了些許更動。
 
-## 檔案介紹
+
+下載
+----------
+您可以直接 clone 這個 git repository。
+
+
+環境設定
+--------------
+### Ubuntu 14.04
+
+1. 安裝 XeLaTex 及 相關套件
+
+    ```bash
+    sudo apt-get install texlive texlive-xetex texlive-latex-recommended texlive-latex-extra texlive-bibtex-extra texlive-science texlive-humanities
+    ```
+
+2. 安裝 PDFtk 以進行 PDF 文件處理
+
+    ```bash
+    sudo apt-get install pdftk
+    ```
+
+3. 安裝 curl (用來下載圖書館提供的浮水印）
+
+    ```bash
+    sudo apt-get install curl
+    ```
+
+4. 安裝字形（標楷體、Times New Roman）
+
+    ```bash
+    # 建立資料夾
+    sudo mkdir -p /usr/share/fonts/truetype/win/
+
+    # 從 Windows 複製字體
+    # 請將 Windows 字型資料夾的 kaiu.ttf 及 times 開頭的檔案放置在 [WINDOWS] 資料夾
+    # 或者是直接掛載 Windows 字型資料夾所在的磁區
+    sudo cp [WINDOWS]/Windows/Fonts/kaiu.ttf /usr/share/fonts/truetype/win/
+    sudo cp [WINDOWS]/Windows/Fonts/times*.ttf /usr/share/fonts/truetype/win/
+
+    # 更新字體
+    fc-cache
+
+    # 檢查是否成功，應該要看到標楷體和 Times New Roman
+    fc-list | grep "times\|kaiu"
+```
+
+### Mac OS
+
+* 安裝 [MacTEX](https://tug.org/mactex/)
+* 安裝 [PDFtk](http://www.pdflabs.com/tools/pdftk-server/)
+
+### Windows
+
+* 留下字形檔案，下載 [Ubuntu](http://www.ubuntu.com/) 並安裝或找一台[蘋果電腦](http://www.apple.com/tw/mac/)。
+
+檔案介紹
+-------
 
 您下載模版並解壓縮後，應該會看到這些檔案：
 
-  * `ntuthesis.cls`：這是最重要的檔案，未來如果改版，通常只要下載新版將這個檔案覆蓋即可。
+  * `ntuthesis.cls`：這是論文模板的設定檔，未來如果改版，通常只要下載新版將這個檔案覆蓋即可。
   * `ntuvars.tex`：設定您的個人資訊。
   * `thesis.tex`：論文的主檔案。
-  * 其它的 tex 檔、png 檔：作為範例使用。
+  * `thesis.bib`：參考文獻。
   * `Makefile`：供 `make` 使用，如果您不知道 `make` 是什麼，您可以不管它。
 
-## 確認
+以及實際內文撰寫的檔案：
 
-首先請您編輯 `thesis.tex`，您應該會看到 
+  * `abstract.tex`：中英文摘要，學校規定兩者皆需提供。
+  * `acknowledgements.tex`：中英文誌謝，可依個人需求擇一填寫。將不需要的刪除。
+  * `chapters/*.tex`：各章節範例檔。
+  * `figures/*.tex`：圖表範例檔。
+  * `tables/*.tex`：表格範例檔。
+  * `images/*`：圖片範例檔。
 
-    \setmainfont{Times New Roman}
-    \setCJKmainfont{標楷體}
+和附加的檔案：
 
-這兩行，請您將 `Tiems New Roman` 和 `標楷體` 換成您想使用的字型。您可以用 `fc-list` 這個指令來確認您想使用的字型是否有正確安裝在您的系統上。如果確認無誤，請可以試著編譯 `thesis.tex` 這個檔案。如果您是 UNIX 的使用者，您可以直接打 `make`； 若您使用 TeX 整合編輯器，請確定您使用 XeLaTeX 來編譯 `thesis.tex`。一切順利的話，應該可以產生 `thesis.pdf`。您可以看看您的論文大概會長什麼樣子。
+  * `src/spine.docx`：論文側邊檔案，在送印時可以使用。
+  * `src/cert.docx`：口試委員會審定書檔案，僅供參考。一般而言系辦會自行印出，不須自己準備。
+  * `pdfs/cert.pdf`：口試委員會審定書輸出 pdf 檔案，將來可以掃描簽完名的審定書取代此一檔案，即可將審定書嵌入論文中。
+  * `images/*`：圖片範例檔。
 
-## 撰寫您的論文
+撰寫您的論文
+----------
 
 接著請您編輯 `ntuvars.tex`，將裡面的資訊改成您的論文資訊。這裡的指令有兩種，一種是只有一個參數的指令，請您直接設定正確的值，例如
 
@@ -38,29 +106,76 @@
 
     \author{English Name}{中文姓名}
 
-待 `ntuvars.tex` 編輯完畢，請您再試著編譯 `thesis.tex`。如果能順利產生 `thesis.pdf`，您已經可以開始撰寫您的論文了，祝您順利畢業！
+待 `ntuvars.tex` 編輯完畢，請您再試著編譯 `thesis.tex`。如果能順利產生 `thesis.pdf`，您已經可以開始撰寫您的論文了。
 
-## 樣版說明
+如果需要對版面做微調，可參考下個小節。祝您順利畢業！
 
-`ntuthesis.cls` 提供 `ntuthesis` 這個 `class`。`ntuthesis` 繼承自 `book`，所以所有 `book` 的參數 `ntuthesis` 都可以接受。例如您想帶入 `oneside`，則您可以修改 `thesis.tex` 的第一行：
+樣版說明
+-------
+
+`ntuthesis.cls` 提供 `ntuthesis` 這個 `class`。`ntuthesis` 繼承自 `book`，所以所有 `book` 的參數 `ntuthesis` 都可以接受。
+
+### 單面與雙面印刷設定
+
+在論文少於 80 頁時，可以使用單面印刷的 `oneside` 參數，修改 `thesis.tex` 的第一行：
 
     \documentclass[oneside, ...]{ntuthesis}
 
-`ntuthesis` 已經帶入 `a4paper` 和 `12pt` 這兩個參數了，您不需再額外指定。
+實際上 `ntuthesis` 已經帶入 `oneside`、`a4paper` 和 `12pt` 這兩個參數了，您不需再額外指定。
+
+如果你想用雙面列印，可以使用 `twoside` 參數。實際產生的效果是插入空白頁以讓各章節開頭都出現在單數頁數。
+如果您想節省紙張，並不見得要使用此參數。
+
+    \documentclass[twoside, ...]{ntuthesis}
+
+### 博士論文
 
 除了 `book` 支援的參數之外，`ntuthesis` 還額外支援以下參數：
 
   * `phd`：如果您要撰寫博士論文，請使用本參數。如 `\documentclass[phd]{ntuthesis}`。
-  * `proposal`：如果您要撰寫博士論文計畫提案書，請使用本參數。如 `\documentclass[proposal]{ntuthesis}`。另外別忘記將 `thesis.tex` 裡的 `\makecertification` 註解掉。
-  * `singlespacing` 和 `onehalfspacing`：本論文格式預設使用 double space，若您想用 single space 或 one-half space，請加上 `singlespacing` 或 `onehalfspacing` 參數。
+  * `proposal`：如果您要撰寫博士論文計畫提案書，請使用本參數。如 `\documentclass[proposal]{ntuthesis}`。另外別忘記將 `thesis.tex` 裡的 `\makecertification` 等相關指令都註解掉。
 
-## PDF 保護
+### 中文論文
 
-使用 [PDFtk](http://www.pdflabs.com/tools/pdftk-the-pdf-toolkit/)，您可以用下列指令加上臺大規定的 PDF 相關保護設定：
+若您想使用中文撰寫論文，則可使用以下參數：
 
-    pdftk <input.pdf> output <output.pdf> owner_pw <password> allow printing allow ScreenReaders
+  * `zh` ：本論文格式預設是以英文撰寫，因此是雙倍行高。若您想用中文撰寫，請加上 `zh` 參數。如 `\documentclass[zh]{ntuthesis}`。除了會變成 1.5 倍行高外，章節編號等等都會變成中文。
 
-(感謝 [snowfoxy](https://github.com/snowfoxy) 分享)
 
---
-[Tz-Huan Huang](http://www.csie.ntu.edu.tw/~tzhuan)
+### 行高
+
+行高的設定目前是用肉眼跟 Microsoft Word 的輸出結果做比對而成的，若您覺得其高度不正確，可修改 `ntuthesis.cls` 中的雙倍及 1.5 倍行高數字：
+
+    \def\@doubleline{1.9}
+    \def\@onehalfline{1.62}
+
+產生論文 PDF 檔案
+---------------
+* 編譯
+    * make
+
+      這個指令會產生 `thesis.pdf` 檔案，可供送印使用。（送印版本不一定要加上浮水印，不過送圖書館的紙本一定要加上口試委員會審定書。）
+
+* 編譯送圖書館版本（加上浮水印、保全）
+    * make ntulib
+
+      這個指令除了會產生有浮水印的 `thesis.pdf` 檔案外，還會產生加上密碼保護的 `thesis-lib.pdf` 檔案，可直接送圖書館。建議在使用前可以先更改 `Makefile` 裡頭的 `PDF_PWD`，使用新的亂數密碼。
+
+      如果你想要把審定書從電子檔中移除（送圖書館的電子檔不一定要有審定書），則可在加密前用 PDFtk 挑掉審定書的頁數，例如如果審定書在第二頁，則 `Makefile` 可以如此撰寫：
+
+      ```make
+      # 先在檔案開端定義暫存檔名稱
+      TMPTHESIS=thesis-tmp
+
+      # ...
+
+      ntulib: # ... 不更動
+      	# ... 不更動
+      	$(LATEX) $(MAIN)
+      	# 去除第二頁
+      	pdftk A=$(MAIN).pdf cat A1 A3-end output $(TMPTHESIS).pdf
+      	# 加密
+      	pdftk $(TMPTHESIS).pdf output $(LIBVERSION).pdf owner_pw $(PDF_PWD) allow Printing allow ScreenReaders
+      	# 移除暫存檔
+      	$(RM) watermark.tex $(TMPTHESIS).pdf
+      ```
