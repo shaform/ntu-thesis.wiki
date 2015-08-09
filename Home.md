@@ -50,21 +50,23 @@
 4. 安裝字形（標楷體、Times New Roman）
 
     ```bash
-    # 建立資料夾
+    # 4.1. 建立資料夾
     sudo mkdir -p /usr/share/fonts/truetype/win/
 
-    # 從 Windows 複製字體
+    # 4.2. 從 Windows 複製字體
     # 請將 Windows 字型資料夾的 kaiu.ttf 及 times 開頭的檔案放置在 [WINDOWS]/Windows/Fonts/ 資料夾
     # 或者是直接掛載 Windows 字型資料夾所在的磁區
     sudo cp [WINDOWS]/Windows/Fonts/kaiu.ttf /usr/share/fonts/truetype/win/
     sudo cp [WINDOWS]/Windows/Fonts/times*.ttf /usr/share/fonts/truetype/win/
 
-    # 更新字體
+    # 4.3. 更新字體
     fc-cache
 
-    # 檢查是否成功，應該要看到標楷體和 Times New Roman
+    # 4.4. 檢查是否成功，應該要看到標楷體和 Times New Roman
     fc-list | grep "times\|kaiu"
 ```
+
+如果你沒有管理員權限，也可以把 `/usr/share/fonts/truetype/win/` 改成 `~/.fonts/win/`。
 
 ### Mac OS
 
