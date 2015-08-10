@@ -85,7 +85,7 @@
     fc-list | grep "times\|kaiu"
     ```
 
-工作站上已經有 XeLaTex、PDFtk、curl，不須另外安裝。
+    工作站上已經有 XeLaTex、PDFtk、curl，不須另外安裝。
 
 ### Mac OS
 
