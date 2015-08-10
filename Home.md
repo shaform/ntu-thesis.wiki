@@ -49,6 +49,17 @@
 
 4. 安裝字形（標楷體、Times New Roman）
 
+    首先你必須要有一台 Windows 電腦，我們將會從裡頭的字型資料夾複製我們要的字體檔案，精確的來說，通常是 `[系統磁區]/Windows/Fonts/` 下的：
+
+    * kaiu.ttf
+    * timesbd.ttf
+    * timesbi.ttf
+    * timesi.ttf
+    * times.ttf
+
+
+    我們透過指令在 Ubuntu 裡複製檔案：
+
     ```bash
     # 4.1. 建立資料夾
     sudo mkdir -p /usr/share/fonts/truetype/win/
