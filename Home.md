@@ -105,7 +105,7 @@
 
 ### Windows
 
-* 留下字形檔案，下載 [Ubuntu](http://www.ubuntu.com/) 並安裝或找一台[蘋果電腦](http://www.apple.com/tw/mac/)。
+* 留下字形檔案，下載 [Ubuntu](http://www.ubuntu.com/) 並安裝或找一台[蘋果電腦](http://www.apple.com/tw/mac/)，或者也可直接使用系上工作站。
 
 檔案介紹
 -------
