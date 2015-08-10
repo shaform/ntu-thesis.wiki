@@ -22,7 +22,7 @@
 
 下載
 ----------
-您可以直接 clone 這個 git repository。
+您可以直接 clone 這個 git repository，或者您可以在[這裡](https://github.com/shaform/ntu-thesis/releases)下載發行版本。。
 
 
 環境設定
